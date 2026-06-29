@@ -1,0 +1,2288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#0a1628" />
+<title id="meta-title">PowerPro Lighting & Automation Systems</title>
+<meta name="description" id="meta-desc" content="Professional Electrical Solutions for Homes & Businesses in Ghana. House Wiring, CCTV, Smart Home Automation." />
+<meta name="keywords" content="electrical, lighting, automation, CCTV, smart home, Ghana, wiring" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+/* ============================================================
+   DESIGN TOKENS
+   ============================================================ */
+:root {
+  --gold:       #c9a84c;
+  --gold-light: #e8c97e;
+  --gold-dim:   #8a6b2a;
+  --navy:       #0a1628;
+  --navy-mid:   #0e2044;
+  --navy-soft:  #1a3060;
+  --white:      #ffffff;
+  --off-white:  #f8f7f4;
+  --gray-100:   #f2f1ee;
+  --gray-300:   #d1cfc9;
+  --gray-500:   #8a8880;
+  --gray-700:   #4a4845;
+  --text-main:  #1a1816;
+  --text-soft:  #5a5855;
+
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body:    'Inter', system-ui, sans-serif;
+  --font-ui:      'Space Grotesk', system-ui, sans-serif;
+
+  --radius-sm:  8px;
+  --radius-md:  16px;
+  --radius-lg:  24px;
+  --radius-xl:  40px;
+
+  --shadow-soft: 0 4px 24px rgba(10,22,40,0.08);
+  --shadow-gold: 0 0 32px rgba(201,168,76,0.18);
+  --shadow-card: 0 8px 40px rgba(10,22,40,0.10);
+
+  --trans: 0.35s cubic-bezier(0.4,0,0.2,1);
+  --trans-fast: 0.18s ease;
+}
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  font-family:var(--font-body);
+  color:var(--text-main);
+  background:var(--white);
+  overflow-x:hidden;
+  line-height:1.65;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;border:none;background:none;font-family:inherit}
+ul{list-style:none}
+
+/* ============================================================
+   SCROLLBAR
+   ============================================================ */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--off-white)}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:2px}
+
+/* ============================================================
+   TYPOGRAPHY
+   ============================================================ */
+.display{font-family:var(--font-display);font-weight:300;line-height:1.15}
+.ui{font-family:var(--font-ui)}
+
+/* ============================================================
+   UTILITY
+   ============================================================ */
+.container{width:100%;max-width:1200px;margin:0 auto;padding:0 32px}
+.section{padding:100px 0}
+.section--dark{background:var(--navy);color:var(--white)}
+.section--soft{background:var(--off-white)}
+.gold{color:var(--gold)}
+.tag{
+  display:inline-block;
+  font-family:var(--font-ui);font-size:.7rem;font-weight:600;
+  letter-spacing:.12em;text-transform:uppercase;
+  color:var(--gold);padding:6px 16px;
+  border:1px solid var(--gold-dim);border-radius:100px;
+  margin-bottom:20px;
+}
+.section-title{
+  font-family:var(--font-display);font-size:clamp(2rem,4vw,3rem);
+  font-weight:300;line-height:1.2;margin-bottom:16px;
+}
+.section-sub{
+  color:var(--text-soft);font-size:1.05rem;max-width:560px;
+  margin-bottom:56px;line-height:1.7;
+}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--font-ui);font-size:.85rem;font-weight:600;
+  letter-spacing:.06em;text-transform:uppercase;
+  padding:14px 32px;border-radius:100px;
+  transition:var(--trans);position:relative;overflow:hidden;
+}
+.btn::after{
+  content:'';position:absolute;inset:0;border-radius:100px;
+  background:rgba(255,255,255,0);
+  transition:var(--trans);
+}
+.btn:hover::after{background:rgba(255,255,255,0.1)}
+.btn--gold{
+  background:linear-gradient(135deg,var(--gold),var(--gold-light));
+  color:var(--navy);box-shadow:0 4px 20px rgba(201,168,76,0.35);
+}
+.btn--gold:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(201,168,76,0.5)}
+.btn--outline{
+  border:1.5px solid rgba(255,255,255,0.5);color:var(--white);
+}
+.btn--outline:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
+.btn--navy{background:var(--navy);color:var(--white)}
+.btn--navy:hover{background:var(--navy-soft);transform:translateY(-2px)}
+.btn svg{width:18px;height:18px;flex-shrink:0}
+
+/* ============================================================
+   RIPPLE
+   ============================================================ */
+.ripple-wrap{position:relative;overflow:hidden}
+.ripple-el{
+  position:absolute;border-radius:50%;
+  background:rgba(255,255,255,0.3);
+  transform:scale(0);animation:ripple 0.65s linear;
+  pointer-events:none;
+}
+@keyframes ripple{to{transform:scale(4);opacity:0}}
+
+/* ============================================================
+   NAV
+   ============================================================ */
+#nav{
+  position:fixed;top:0;left:0;right:0;z-index:900;
+  padding:20px 0;
+  transition:background var(--trans),padding var(--trans),box-shadow var(--trans);
+}
+#nav.scrolled{
+  background:rgba(10,22,40,0.97);
+  backdrop-filter:blur(20px);
+  padding:14px 0;
+  box-shadow:0 4px 32px rgba(0,0,0,0.25);
+}
+.nav-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  max-width:1200px;margin:0 auto;padding:0 32px;
+}
+.nav-logo{
+  display:flex;align-items:center;gap:12px;cursor:pointer;
+  user-select:none;
+}
+.nav-logo-icon{
+  width:42px;height:42px;border-radius:10px;
+  background:linear-gradient(135deg,var(--gold),var(--gold-light));
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-display);font-size:1.3rem;font-weight:600;
+  color:var(--navy);box-shadow:0 4px 16px rgba(201,168,76,0.4);
+  transition:var(--trans);flex-shrink:0;
+}
+.nav-logo:hover .nav-logo-icon{box-shadow:0 6px 24px rgba(201,168,76,0.6)}
+.nav-logo-text{color:var(--white)}
+.nav-logo-name{
+  font-family:var(--font-ui);font-size:.95rem;font-weight:700;
+  letter-spacing:.02em;line-height:1.1;
+}
+.nav-logo-sub{
+  font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--gold);opacity:.9;
+}
+.nav-links{display:flex;align-items:center;gap:32px}
+.nav-links a{
+  color:rgba(255,255,255,0.8);font-family:var(--font-ui);
+  font-size:.82rem;font-weight:500;letter-spacing:.04em;
+  text-transform:uppercase;transition:var(--trans-fast);
+  position:relative;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-4px;left:0;right:0;
+  height:1.5px;background:var(--gold);transform:scaleX(0);
+  transition:var(--trans-fast);transform-origin:left;
+}
+.nav-links a:hover{color:var(--gold)}
+.nav-links a:hover::after{transform:scaleX(1)}
+.nav-cta{margin-left:8px}
+.nav-hamburger{
+  display:none;flex-direction:column;gap:5px;padding:6px;
+  width:36px;height:36px;justify-content:center;
+}
+.nav-hamburger span{
+  display:block;height:2px;background:var(--white);
+  border-radius:2px;transition:var(--trans-fast);
+}
+.nav-hamburger.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.nav-hamburger.open span:nth-child(2){opacity:0}
+.nav-hamburger.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+.nav-mobile{
+  display:none;position:fixed;top:0;left:0;right:0;bottom:0;
+  background:var(--navy);z-index:850;padding:100px 40px 40px;
+  flex-direction:column;gap:32px;
+}
+.nav-mobile.open{display:flex}
+.nav-mobile a{
+  color:var(--white);font-family:var(--font-display);font-size:2rem;
+  font-weight:300;border-bottom:1px solid rgba(255,255,255,0.1);
+  padding-bottom:24px;transition:color var(--trans-fast);
+}
+.nav-mobile a:hover{color:var(--gold)}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+#hero{
+  position:relative;height:100vh;min-height:640px;
+  display:flex;align-items:center;overflow:hidden;
+}
+.hero-slides{position:absolute;inset:0}
+.hero-slide{
+  position:absolute;inset:0;opacity:0;
+  transition:opacity 1.2s ease;
+  background-size:cover;background-position:center;
+}
+.hero-slide.active{opacity:1}
+.hero-slide::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(
+    135deg,
+    rgba(10,22,40,0.82) 0%,
+    rgba(10,22,40,0.5) 50%,
+    rgba(10,22,40,0.3) 100%
+  );
+}
+.hero-content{
+  position:relative;z-index:10;
+  max-width:1200px;margin:0 auto;padding:0 32px;
+}
+.hero-eyebrow{
+  font-family:var(--font-ui);font-size:.72rem;font-weight:600;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--gold);
+  margin-bottom:24px;display:flex;align-items:center;gap:12px;
+  opacity:0;animation:fadeSlideUp .8s .3s forwards;
+}
+.hero-eyebrow::before{
+  content:'';display:block;width:32px;height:1.5px;
+  background:var(--gold);
+}
+.hero-title{
+  font-family:var(--font-display);font-size:clamp(2.5rem,6vw,5rem);
+  font-weight:300;color:var(--white);line-height:1.08;
+  max-width:720px;margin-bottom:24px;
+  opacity:0;animation:fadeSlideUp .8s .5s forwards;
+}
+.hero-title em{font-style:normal;color:var(--gold-light)}
+.hero-sub{
+  color:rgba(255,255,255,0.75);font-size:1.1rem;
+  max-width:520px;margin-bottom:48px;
+  opacity:0;animation:fadeSlideUp .8s .7s forwards;
+}
+.hero-btns{
+  display:flex;flex-wrap:wrap;gap:16px;
+  opacity:0;animation:fadeSlideUp .8s .9s forwards;
+}
+.hero-scroll{
+  position:absolute;bottom:40px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  color:rgba(255,255,255,0.5);font-size:.7rem;letter-spacing:.15em;
+  text-transform:uppercase;font-family:var(--font-ui);
+  animation:bounce 2s infinite;
+}
+.hero-scroll::after{
+  content:'';display:block;width:1.5px;height:48px;
+  background:linear-gradient(to bottom,var(--gold),transparent);
+}
+.hero-dots{
+  position:absolute;bottom:40px;right:40px;
+  display:flex;gap:8px;z-index:10;
+}
+.hero-dot{
+  width:8px;height:8px;border-radius:50%;
+  background:rgba(255,255,255,0.4);
+  transition:var(--trans);cursor:pointer;
+}
+.hero-dot.active{background:var(--gold);transform:scale(1.3)}
+@keyframes fadeSlideUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+
+/* ============================================================
+   ABOUT STRIP
+   ============================================================ */
+.about-strip{
+  background:var(--navy);padding:60px 0;
+}
+.about-strip-inner{
+  display:flex;align-items:center;gap:60px;
+  max-width:1200px;margin:0 auto;padding:0 32px;
+  flex-wrap:wrap;
+}
+.about-strip-text{flex:1;min-width:280px}
+.about-strip-text h2{
+  font-family:var(--font-display);font-size:clamp(1.6rem,3vw,2.2rem);
+  font-weight:300;color:var(--white);margin-bottom:12px;
+}
+.about-strip-text p{color:rgba(255,255,255,0.65);font-size:.95rem;line-height:1.7}
+.about-strip-badges{
+  display:flex;gap:24px;flex-wrap:wrap;
+}
+.badge{
+  display:flex;flex-direction:column;align-items:center;
+  gap:6px;padding:20px 24px;
+  background:rgba(255,255,255,0.05);border:1px solid rgba(201,168,76,0.2);
+  border-radius:var(--radius-md);min-width:100px;
+  transition:var(--trans);
+}
+.badge:hover{border-color:var(--gold);background:rgba(201,168,76,0.06)}
+.badge-num{
+  font-family:var(--font-display);font-size:2rem;font-weight:600;
+  color:var(--gold);line-height:1;
+}
+.badge-label{
+  font-family:var(--font-ui);font-size:.65rem;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;
+  color:rgba(255,255,255,0.5);text-align:center;
+}
+
+/* ============================================================
+   SERVICES
+   ============================================================ */
+.services-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:28px;
+}
+.service-card{
+  background:var(--white);border-radius:var(--radius-lg);
+  padding:40px 36px;box-shadow:var(--shadow-card);
+  border:1px solid var(--gray-100);
+  transition:var(--trans);position:relative;overflow:hidden;
+  cursor:default;
+}
+.service-card::before{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--gold),var(--gold-light));
+  transform:scaleX(0);transform-origin:left;
+  transition:transform var(--trans);
+}
+.service-card:hover{
+  transform:translateY(-8px);box-shadow:0 20px 56px rgba(10,22,40,0.14);
+}
+.service-card:hover::before{transform:scaleX(1)}
+.service-icon{
+  width:60px;height:60px;border-radius:16px;
+  background:linear-gradient(135deg,rgba(201,168,76,0.12),rgba(201,168,76,0.05));
+  border:1px solid rgba(201,168,76,0.25);
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:28px;transition:var(--trans);
+}
+.service-card:hover .service-icon{
+  background:linear-gradient(135deg,var(--gold),var(--gold-light));
+  border-color:transparent;
+}
+.service-card:hover .service-icon svg{color:var(--navy)}
+.service-icon svg{width:28px;height:28px;color:var(--gold);transition:var(--trans)}
+.service-title{
+  font-family:var(--font-display);font-size:1.5rem;font-weight:400;
+  margin-bottom:12px;color:var(--navy);
+}
+.service-desc{
+  font-size:.9rem;color:var(--text-soft);line-height:1.75;
+  margin-bottom:28px;
+}
+.service-link{
+  font-family:var(--font-ui);font-size:.78rem;font-weight:600;
+  letter-spacing:.08em;text-transform:uppercase;
+  color:var(--gold);display:inline-flex;align-items:center;gap:8px;
+  transition:var(--trans-fast);
+}
+.service-link svg{width:16px;height:16px;transition:transform var(--trans-fast)}
+.service-card:hover .service-link svg{transform:translateX(4px)}
+
+/* ============================================================
+   STATS
+   ============================================================ */
+.stats-section{background:var(--navy);padding:80px 0}
+.stats-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+  background:rgba(255,255,255,0.08);border-radius:var(--radius-lg);
+  overflow:hidden;
+}
+.stat-cell{
+  background:var(--navy);padding:48px 32px;text-align:center;
+  transition:var(--trans);
+}
+.stat-cell:hover{background:var(--navy-mid)}
+.stat-num{
+  font-family:var(--font-display);font-size:clamp(2.5rem,5vw,4rem);
+  font-weight:300;color:var(--gold);line-height:1;margin-bottom:8px;
+}
+.stat-suffix{color:var(--gold-light);font-size:1.5rem}
+.stat-label{
+  font-family:var(--font-ui);font-size:.72rem;font-weight:500;
+  letter-spacing:.1em;text-transform:uppercase;
+  color:rgba(255,255,255,0.5);
+}
+
+/* ============================================================
+   WHY CHOOSE US
+   ============================================================ */
+.why-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:20px;
+}
+.why-card{
+  background:var(--off-white);border-radius:var(--radius-md);
+  padding:32px;border:1px solid var(--gray-100);
+  display:flex;gap:20px;align-items:flex-start;
+  transition:var(--trans);
+}
+.why-card:hover{
+  background:var(--white);box-shadow:var(--shadow-card);
+  transform:translateY(-4px);
+}
+.why-icon{
+  width:48px;height:48px;border-radius:12px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--gold),var(--gold-light));
+  display:flex;align-items:center;justify-content:center;
+}
+.why-icon svg{width:22px;height:22px;color:var(--navy)}
+.why-h{
+  font-family:var(--font-ui);font-size:1rem;font-weight:600;
+  color:var(--navy);margin-bottom:6px;
+}
+.why-p{font-size:.87rem;color:var(--text-soft);line-height:1.65}
+
+/* ============================================================
+   GALLERY
+   ============================================================ */
+.gallery-filters{
+  display:flex;flex-wrap:wrap;gap:10px;margin-bottom:40px;
+}
+.gf-btn{
+  font-family:var(--font-ui);font-size:.75rem;font-weight:600;
+  letter-spacing:.07em;text-transform:uppercase;
+  padding:9px 22px;border-radius:100px;
+  border:1.5px solid var(--gray-300);color:var(--text-soft);
+  transition:var(--trans-fast);
+}
+.gf-btn.active,
+.gf-btn:hover{
+  background:var(--navy);color:var(--white);border-color:var(--navy);
+}
+.gallery-grid{
+  columns:3;gap:16px;
+}
+.gallery-item{
+  break-inside:avoid;margin-bottom:16px;border-radius:var(--radius-md);
+  overflow:hidden;cursor:pointer;position:relative;
+}
+.gallery-item img{
+  width:100%;transition:transform .5s ease;display:block;
+}
+.gallery-item:hover img{transform:scale(1.04)}
+.gallery-item-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(10,22,40,0.7),transparent 50%);
+  opacity:0;transition:var(--trans);display:flex;align-items:flex-end;
+  padding:20px;
+}
+.gallery-item:hover .gallery-item-overlay{opacity:1}
+.gallery-item-tag{
+  font-family:var(--font-ui);font-size:.7rem;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;
+  color:var(--gold);
+}
+
+/* ============================================================
+   TESTIMONIALS
+   ============================================================ */
+.testimonials-section{background:var(--navy);padding:100px 0}
+.testimonials-wrap{position:relative;overflow:hidden}
+.testimonials-track{
+  display:flex;transition:transform .6s cubic-bezier(0.4,0,0.2,1);
+}
+.testimonial-card{
+  min-width:100%;padding:0 16px;
+}
+.testimonial-inner{
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(201,168,76,0.18);
+  border-radius:var(--radius-lg);padding:56px;
+  max-width:760px;margin:0 auto;text-align:center;
+  backdrop-filter:blur(8px);
+}
+.testimonial-stars{
+  display:flex;justify-content:center;gap:4px;margin-bottom:28px;
+}
+.testimonial-stars svg{width:18px;height:18px;color:var(--gold)}
+.testimonial-text{
+  font-family:var(--font-display);font-size:clamp(1.2rem,2.5vw,1.7rem);
+  font-weight:300;color:var(--white);line-height:1.5;
+  margin-bottom:36px;font-style:italic;
+}
+.testimonial-author{
+  display:flex;align-items:center;justify-content:center;gap:16px;
+}
+.testimonial-avatar{
+  width:52px;height:52px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold),var(--gold-light));
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-display);font-size:1.2rem;font-weight:600;
+  color:var(--navy);
+}
+.testimonial-meta-name{
+  font-family:var(--font-ui);font-weight:600;color:var(--white);
+  font-size:.95rem;
+}
+.testimonial-meta-role{
+  font-size:.8rem;color:var(--gold);margin-top:2px;
+}
+.testimonial-nav{
+  display:flex;justify-content:center;gap:12px;margin-top:40px;
+}
+.testimonial-nav button{
+  width:40px;height:40px;border-radius:50%;
+  border:1.5px solid rgba(201,168,76,0.4);
+  color:var(--gold);display:flex;align-items:center;justify-content:center;
+  transition:var(--trans-fast);
+}
+.testimonial-nav button:hover{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+.testimonial-nav svg{width:18px;height:18px}
+
+/* ============================================================
+   CONTACT
+   ============================================================ */
+.contact-block{
+  background:linear-gradient(135deg,var(--navy) 0%,var(--navy-soft) 100%);
+  border-radius:var(--radius-xl);padding:80px;text-align:center;
+  position:relative;overflow:hidden;
+}
+.contact-block::before{
+  content:'';position:absolute;top:-50%;right:-20%;
+  width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,rgba(201,168,76,0.08) 0%,transparent 70%);
+  pointer-events:none;
+}
+.contact-block h2{
+  font-family:var(--font-display);font-size:clamp(2rem,4vw,3rem);
+  font-weight:300;color:var(--white);margin-bottom:16px;
+}
+.contact-block p{
+  color:rgba(255,255,255,0.65);font-size:1rem;
+  margin-bottom:48px;max-width:480px;margin-left:auto;margin-right:auto;
+}
+.contact-phone{
+  font-family:var(--font-display);font-size:2.2rem;font-weight:300;
+  color:var(--gold-light);margin-bottom:40px;
+  display:block;letter-spacing:.05em;
+}
+.whatsapp-mega{
+  display:inline-flex;align-items:center;gap:14px;
+  background:linear-gradient(135deg,#25D366,#1ebe5a);
+  color:var(--white);padding:20px 52px;border-radius:100px;
+  font-family:var(--font-ui);font-size:1rem;font-weight:700;
+  letter-spacing:.04em;box-shadow:0 8px 32px rgba(37,211,102,0.4);
+  transition:var(--trans);
+}
+.whatsapp-mega:hover{transform:translateY(-3px);box-shadow:0 16px 48px rgba(37,211,102,0.5)}
+.whatsapp-mega svg{width:26px;height:26px}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer{
+  background:var(--navy);border-top:1px solid rgba(255,255,255,0.06);
+  padding:64px 0 32px;
+}
+.footer-grid{
+  display:grid;grid-template-columns:2fr 1fr 1fr;gap:48px;
+  margin-bottom:48px;
+}
+.footer-brand-name{
+  font-family:var(--font-display);font-size:1.4rem;
+  color:var(--white);margin-bottom:12px;
+}
+.footer-brand-text{
+  color:rgba(255,255,255,0.5);font-size:.87rem;
+  line-height:1.7;max-width:280px;margin-bottom:24px;
+}
+.footer-social{display:flex;gap:12px}
+.footer-social a{
+  width:36px;height:36px;border-radius:50%;
+  border:1px solid rgba(255,255,255,0.15);
+  display:flex;align-items:center;justify-content:center;
+  color:rgba(255,255,255,0.5);transition:var(--trans-fast);
+}
+.footer-social a:hover{border-color:var(--gold);color:var(--gold)}
+.footer-social svg{width:15px;height:15px}
+.footer-col-title{
+  font-family:var(--font-ui);font-size:.72rem;font-weight:600;
+  letter-spacing:.12em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:20px;
+}
+.footer-links{display:flex;flex-direction:column;gap:10px}
+.footer-links a{
+  color:rgba(255,255,255,0.55);font-size:.87rem;
+  transition:color var(--trans-fast);
+}
+.footer-links a:hover{color:var(--gold)}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,0.08);
+  padding-top:28px;display:flex;justify-content:space-between;
+  align-items:center;flex-wrap:wrap;gap:12px;
+}
+.footer-copy{
+  color:rgba(255,255,255,0.35);font-size:.8rem;
+}
+.footer-craft{
+  color:rgba(255,255,255,0.25);font-size:.75rem;
+}
+
+/* ============================================================
+   FLOATING BUTTONS
+   ============================================================ */
+.floating-btns{
+  position:fixed;bottom:32px;right:32px;z-index:800;
+  display:flex;flex-direction:column;gap:12px;align-items:center;
+}
+.float-btn{
+  width:52px;height:52px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 6px 24px rgba(0,0,0,0.2);
+  transition:var(--trans);
+}
+.float-btn:hover{transform:scale(1.1)}
+.float-wa{background:linear-gradient(135deg,#25D366,#1ebe5a)}
+.float-wa svg{width:26px;height:26px;color:#fff}
+.float-top{
+  background:var(--gold);opacity:0;pointer-events:none;
+  transform:translateY(20px);
+}
+.float-top.visible{opacity:1;pointer-events:auto;transform:none}
+.float-top svg{width:20px;height:20px;color:var(--navy)}
+
+/* ============================================================
+   ANIMATIONS / REVEAL
+   ============================================================ */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+.reveal-scale{opacity:0;transform:scale(0.95);transition:opacity .7s ease,transform .7s ease}
+.reveal-scale.visible{opacity:1;transform:none}
+[data-delay="1"]{transition-delay:.1s}
+[data-delay="2"]{transition-delay:.2s}
+[data-delay="3"]{transition-delay:.3s}
+[data-delay="4"]{transition-delay:.4s}
+[data-delay="5"]{transition-delay:.5s}
+[data-delay="6"]{transition-delay:.6s}
+
+/* ============================================================
+   LIGHTBOX
+   ============================================================ */
+.lightbox{
+  position:fixed;inset:0;z-index:2000;background:rgba(5,10,20,0.97);
+  display:none;align-items:center;justify-content:center;
+  padding:40px;
+}
+.lightbox.open{display:flex}
+.lightbox-inner{max-width:900px;width:100%;position:relative}
+.lightbox-inner img{
+  width:100%;border-radius:var(--radius-md);
+  box-shadow:0 32px 80px rgba(0,0,0,0.5);
+}
+.lightbox-close{
+  position:absolute;top:-48px;right:0;
+  color:rgba(255,255,255,0.6);transition:color var(--trans-fast);
+}
+.lightbox-close:hover{color:var(--gold)}
+.lightbox-close svg{width:28px;height:28px}
+
+/* ============================================================
+   GLASS CARD HELPER
+   ============================================================ */
+.glass{
+  background:rgba(255,255,255,0.06);
+  backdrop-filter:blur(16px);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:var(--radius-lg);
+}
+
+/* ============================================================
+   ADMIN OVERLAY
+   ============================================================ */
+#admin-overlay{
+  display:none;position:fixed;inset:0;z-index:9000;
+  background:var(--off-white);overflow-y:auto;
+}
+#admin-overlay.open{display:block}
+.admin-header{
+  background:var(--navy);padding:0 32px;height:64px;
+  display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:10;
+  box-shadow:0 4px 24px rgba(0,0,0,0.3);
+}
+.admin-header-logo{
+  font-family:var(--font-display);font-size:1.2rem;
+  color:var(--white);display:flex;align-items:center;gap:10px;
+}
+.admin-header-logo span{color:var(--gold)}
+.admin-btn-close{
+  color:rgba(255,255,255,0.6);transition:color var(--trans-fast);
+  display:flex;align-items:center;gap:8px;
+  font-family:var(--font-ui);font-size:.82rem;
+}
+.admin-btn-close:hover{color:var(--gold)}
+.admin-btn-close svg{width:18px;height:18px}
+.admin-body{display:flex;min-height:calc(100vh - 64px)}
+.admin-sidebar{
+  width:240px;flex-shrink:0;background:var(--white);
+  border-right:1px solid var(--gray-100);
+  padding:24px 0;position:sticky;top:64px;
+  height:calc(100vh - 64px);overflow-y:auto;
+}
+.admin-sidebar-section{
+  font-family:var(--font-ui);font-size:.65rem;font-weight:700;
+  letter-spacing:.12em;text-transform:uppercase;
+  color:var(--gray-500);padding:16px 24px 8px;
+}
+.admin-nav-item{
+  display:flex;align-items:center;gap:12px;
+  padding:11px 24px;cursor:pointer;
+  font-family:var(--font-ui);font-size:.85rem;color:var(--text-soft);
+  transition:var(--trans-fast);border-left:3px solid transparent;
+}
+.admin-nav-item:hover{color:var(--navy);background:var(--off-white)}
+.admin-nav-item.active{
+  color:var(--navy);background:var(--off-white);
+  border-left-color:var(--gold);font-weight:600;
+}
+.admin-nav-item svg{width:16px;height:16px;flex-shrink:0}
+.admin-content{flex:1;padding:40px}
+.admin-panel{display:none}
+.admin-panel.active{display:block}
+.admin-panel-title{
+  font-family:var(--font-display);font-size:1.8rem;font-weight:300;
+  color:var(--navy);margin-bottom:8px;
+}
+.admin-panel-sub{
+  color:var(--text-soft);font-size:.9rem;margin-bottom:36px;
+}
+.admin-card{
+  background:var(--white);border-radius:var(--radius-md);
+  border:1px solid var(--gray-100);padding:32px;
+  margin-bottom:24px;box-shadow:var(--shadow-soft);
+}
+.admin-card-title{
+  font-family:var(--font-ui);font-size:.8rem;font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:20px;
+}
+.field-group{margin-bottom:20px}
+.field-label{
+  display:block;font-family:var(--font-ui);font-size:.8rem;
+  font-weight:600;color:var(--text-main);margin-bottom:7px;
+}
+.field-input{
+  width:100%;padding:11px 16px;
+  border:1.5px solid var(--gray-300);border-radius:var(--radius-sm);
+  font-family:var(--font-body);font-size:.9rem;color:var(--text-main);
+  background:var(--off-white);
+  transition:border-color var(--trans-fast);outline:none;
+}
+.field-input:focus{border-color:var(--gold);background:var(--white)}
+.field-textarea{min-height:100px;resize:vertical}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.admin-save-btn{
+  background:linear-gradient(135deg,var(--gold),var(--gold-light));
+  color:var(--navy);font-family:var(--font-ui);font-size:.82rem;
+  font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  padding:12px 28px;border-radius:100px;
+  transition:var(--trans);box-shadow:0 4px 20px rgba(201,168,76,0.3);
+}
+.admin-save-btn:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(201,168,76,0.5)}
+.admin-toast{
+  position:fixed;bottom:32px;left:50%;transform:translateX(-50%) translateY(80px);
+  background:var(--navy);color:var(--white);
+  font-family:var(--font-ui);font-size:.85rem;padding:14px 28px;
+  border-radius:100px;border:1px solid rgba(201,168,76,0.4);
+  transition:transform .4s cubic-bezier(0.4,0,0.2,1);z-index:9999;
+  box-shadow:0 8px 32px rgba(0,0,0,0.3);
+}
+.admin-toast.show{transform:translateX(-50%) translateY(0)}
+.color-field{display:flex;align-items:center;gap:12px}
+.color-preview{
+  width:36px;height:36px;border-radius:8px;
+  border:2px solid var(--gray-300);cursor:pointer;
+  flex-shrink:0;
+}
+.img-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));
+  gap:12px;margin-bottom:16px;
+}
+.img-thumb{
+  aspect-ratio:4/3;border-radius:var(--radius-sm);
+  border:2px solid var(--gray-100);overflow:hidden;
+  position:relative;cursor:pointer;
+}
+.img-thumb img{width:100%;height:100%;object-fit:cover}
+.img-thumb-del{
+  position:absolute;top:6px;right:6px;
+  background:rgba(220,50,50,0.9);color:#fff;
+  border-radius:50%;width:22px;height:22px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.75rem;opacity:0;transition:opacity var(--trans-fast);
+}
+.img-thumb:hover .img-thumb-del{opacity:1}
+.upload-box{
+  border:2px dashed var(--gray-300);border-radius:var(--radius-md);
+  padding:32px;text-align:center;cursor:pointer;
+  transition:border-color var(--trans-fast);
+  color:var(--text-soft);font-size:.87rem;
+}
+.upload-box:hover{border-color:var(--gold);color:var(--gold)}
+.service-admin-cards{display:grid;gap:16px}
+.service-admin-card{
+  background:var(--off-white);border:1px solid var(--gray-100);
+  border-radius:var(--radius-md);padding:20px;
+  display:flex;gap:16px;align-items:flex-start;
+}
+.service-admin-card .drag-handle{
+  color:var(--gray-300);cursor:grab;padding-top:2px;
+}
+.service-admin-card .drag-handle svg{width:18px;height:18px}
+.testimonial-admin-cards{display:grid;gap:16px}
+.testimonial-admin-card{
+  background:var(--off-white);border:1px solid var(--gray-100);
+  border-radius:var(--radius-md);padding:20px;
+}
+.admin-toggle{
+  display:flex;align-items:center;gap:10px;margin-bottom:16px;
+}
+.toggle-track{
+  width:42px;height:22px;background:var(--gray-300);border-radius:100px;
+  position:relative;cursor:pointer;transition:background var(--trans-fast);
+}
+.toggle-track.on{background:var(--gold)}
+.toggle-thumb{
+  width:18px;height:18px;background:var(--white);border-radius:50%;
+  position:absolute;top:2px;left:2px;
+  transition:left var(--trans-fast);box-shadow:0 1px 4px rgba(0,0,0,0.2);
+}
+.toggle-track.on .toggle-thumb{left:22px}
+.toggle-label{font-family:var(--font-ui);font-size:.87rem;color:var(--text-main)}
+/* Login Screen */
+#login-screen{
+  display:none;position:fixed;inset:0;z-index:8999;
+  background:linear-gradient(135deg,var(--navy) 0%,var(--navy-soft) 100%);
+  align-items:center;justify-content:center;
+}
+#login-screen.open{display:flex}
+.login-box{
+  background:rgba(255,255,255,0.05);backdrop-filter:blur(20px);
+  border:1px solid rgba(201,168,76,0.2);border-radius:var(--radius-xl);
+  padding:56px;max-width:420px;width:100%;text-align:center;
+}
+.login-logo{
+  width:64px;height:64px;border-radius:16px;
+  background:linear-gradient(135deg,var(--gold),var(--gold-light));
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 24px;
+  font-family:var(--font-display);font-size:2rem;font-weight:600;color:var(--navy);
+}
+.login-title{
+  font-family:var(--font-display);font-size:1.8rem;font-weight:300;
+  color:var(--white);margin-bottom:6px;
+}
+.login-sub{color:rgba(255,255,255,0.5);font-size:.87rem;margin-bottom:36px}
+.login-field{
+  width:100%;padding:13px 20px;
+  background:rgba(255,255,255,0.07);
+  border:1.5px solid rgba(255,255,255,0.12);
+  border-radius:var(--radius-md);
+  color:var(--white);font-family:var(--font-body);font-size:.95rem;
+  margin-bottom:14px;outline:none;transition:border-color var(--trans-fast);
+}
+.login-field:focus{border-color:var(--gold)}
+.login-field::placeholder{color:rgba(255,255,255,0.35)}
+.login-btn{
+  width:100%;padding:14px;border-radius:var(--radius-md);
+  background:linear-gradient(135deg,var(--gold),var(--gold-light));
+  color:var(--navy);font-family:var(--font-ui);font-size:.9rem;font-weight:700;
+  letter-spacing:.04em;margin-top:4px;
+  transition:var(--trans);box-shadow:0 4px 20px rgba(201,168,76,0.3);
+}
+.login-btn:hover{box-shadow:0 8px 32px rgba(201,168,76,0.5)}
+.login-error{
+  color:#ff6b6b;font-size:.82rem;margin-top:8px;
+  font-family:var(--font-ui);min-height:20px;
+}
+.login-close{
+  position:absolute;top:24px;right:24px;
+  color:rgba(255,255,255,0.4);transition:color var(--trans-fast);
+}
+.login-close:hover{color:var(--white)}
+.login-close svg{width:22px;height:22px}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media(max-width:960px){
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .why-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .gallery-grid{columns:2}
+}
+@media(max-width:720px){
+  .section{padding:72px 0}
+  .container{padding:0 20px}
+  .nav-links,.nav-cta{display:none!important}
+  .nav-hamburger{display:flex}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .contact-block{padding:48px 28px}
+  .footer-grid{grid-template-columns:1fr}
+  .gallery-grid{columns:1}
+  .admin-sidebar{display:none}
+  .about-strip-inner{gap:36px}
+  .hero-dots{display:none}
+  .field-row{grid-template-columns:1fr}
+  .testimonial-inner{padding:36px 24px}
+  .admin-body{flex-direction:column}
+}
+@media(max-width:480px){
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .hero-btns{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     NAVIGATION
+     ============================================================ -->
+<nav id="nav">
+  <div class="nav-inner">
+    <div class="nav-logo" id="nav-logo-trigger">
+      <div class="nav-logo-icon" id="admin-logo-btn">P</div>
+      <div class="nav-logo-text">
+        <div class="nav-logo-name" id="nav-company-name">PowerPro Lighting</div>
+        <div class="nav-logo-sub">& Automation Systems</div>
+      </div>
+    </div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#projects">Projects</a>
+      <a href="#why">Why Us</a>
+      <a href="#testimonials">Testimonials</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a class="btn btn--gold ripple-wrap nav-cta" id="nav-whatsapp" href="https://wa.me/233598491235" target="_blank">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Book Now
+    </a>
+    <button class="nav-hamburger" id="nav-hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="nav-mobile" id="nav-mobile">
+  <a href="#about" class="nav-mobile-link">About</a>
+  <a href="#services" class="nav-mobile-link">Services</a>
+  <a href="#projects" class="nav-mobile-link">Projects</a>
+  <a href="#why" class="nav-mobile-link">Why Us</a>
+  <a href="#testimonials" class="nav-mobile-link">Testimonials</a>
+  <a href="#contact" class="nav-mobile-link">Contact</a>
+</div>
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<section id="hero">
+  <div class="hero-slides" id="hero-slides">
+    <!-- slides injected by JS -->
+  </div>
+  <div class="hero-content">
+    <div class="hero-eyebrow" id="hero-eyebrow">Licensed & Certified Electricians</div>
+    <h1 class="hero-title display" id="hero-title">
+      PowerPro Lighting<br>&amp; <em>Automation Systems</em>
+    </h1>
+    <p class="hero-sub" id="hero-sub">Professional Electrical Solutions for Homes &amp; Businesses. Quality you can trust, service you can rely on.</p>
+    <div class="hero-btns">
+      <a class="btn btn--gold ripple-wrap" id="hero-wa-btn" href="https://wa.me/233598491235" target="_blank">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Book on WhatsApp
+      </a>
+      <a class="btn btn--outline" href="#services">
+        View Services
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17l10-10M7 7h10v10"/></svg>
+      </a>
+    </div>
+  </div>
+  <div class="hero-scroll">Scroll</div>
+  <div class="hero-dots" id="hero-dots"></div>
+</section>
+
+<!-- ============================================================
+     ABOUT STRIP
+     ============================================================ -->
+<div id="about" class="about-strip">
+  <div class="about-strip-inner">
+    <div class="about-strip-text reveal">
+      <h2 class="display">Ghana's Trusted Electrical<br>&amp; Automation Partner</h2>
+      <p id="about-desc">From professional house wiring to smart home automation, we deliver precision craftsmanship with modern technology. Every project receives the same premium attention to detail.</p>
+    </div>
+    <div class="about-strip-badges reveal" data-delay="2">
+      <div class="badge"><span class="badge-num counter" data-target="150">0</span><span class="badge-label">Projects Done</span></div>
+      <div class="badge"><span class="badge-num counter" data-target="120">0</span><span class="badge-label">Happy Clients</span></div>
+      <div class="badge"><span class="badge-num counter" data-target="8">0</span><span class="badge-label">Years Active</span></div>
+      <div class="badge"><span class="badge-num counter" data-target="99">0</span><span class="badge-label">% Satisfied</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SERVICES
+     ============================================================ -->
+<section id="services" class="section">
+  <div class="container">
+    <div class="reveal">
+      <span class="tag">Our Services</span>
+      <h2 class="section-title display">What We Do Best</h2>
+      <p class="section-sub">Comprehensive electrical and automation services delivered with professional excellence and lasting quality.</p>
+    </div>
+    <div class="services-grid" id="services-grid">
+      <!-- injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     STATS
+     ============================================================ -->
+<section class="stats-section">
+  <div class="container">
+    <div class="stats-grid" id="stats-grid">
+      <div class="stat-cell reveal">
+        <div class="stat-num"><span class="counter" data-target="150">0</span><span class="stat-suffix">+</span></div>
+        <div class="stat-label">Projects Completed</div>
+      </div>
+      <div class="stat-cell reveal" data-delay="2">
+        <div class="stat-num"><span class="counter" data-target="120">0</span><span class="stat-suffix">+</span></div>
+        <div class="stat-label">Happy Clients</div>
+      </div>
+      <div class="stat-cell reveal" data-delay="3">
+        <div class="stat-num"><span class="counter" data-target="8">0</span><span class="stat-suffix">+</span></div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div class="stat-cell reveal" data-delay="4">
+        <div class="stat-num"><span class="counter" data-target="99">0</span><span class="stat-suffix">%</span></div>
+        <div class="stat-label">Customer Satisfaction</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     WHY CHOOSE US
+     ============================================================ -->
+<section id="why" class="section section--soft">
+  <div class="container">
+    <div class="reveal">
+      <span class="tag">Why Choose Us</span>
+      <h2 class="section-title display">The PowerPro Difference</h2>
+      <p class="section-sub">We don't just wire buildings — we build trust. Our commitment to quality, safety, and reliability sets us apart.</p>
+    </div>
+    <div class="why-grid" id="why-grid">
+      <!-- injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     GALLERY
+     ============================================================ -->
+<section id="projects" class="section">
+  <div class="container">
+    <div class="reveal">
+      <span class="tag">Our Work</span>
+      <h2 class="section-title display">Featured Projects</h2>
+      <p class="section-sub">A showcase of completed installations and transformations across homes and businesses in Ghana.</p>
+    </div>
+    <div class="gallery-filters reveal" data-delay="1" id="gallery-filters">
+      <button class="gf-btn active" data-filter="all">All Projects</button>
+      <button class="gf-btn" data-filter="wiring">House Wiring</button>
+      <button class="gf-btn" data-filter="cctv">CCTV</button>
+      <button class="gf-btn" data-filter="smart">Smart Home</button>
+      <button class="gf-btn" data-filter="renovation">Renovation</button>
+    </div>
+    <div class="gallery-grid" id="gallery-grid">
+      <!-- injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TESTIMONIALS
+     ============================================================ -->
+<section id="testimonials" class="testimonials-section">
+  <div class="container">
+    <div class="reveal" style="text-align:center;margin-bottom:56px">
+      <span class="tag">Testimonials</span>
+      <h2 class="section-title display" style="color:var(--white)">What Our Clients Say</h2>
+    </div>
+    <div class="testimonials-wrap">
+      <div class="testimonials-track" id="testimonials-track">
+        <!-- injected by JS -->
+      </div>
+    </div>
+    <div class="testimonial-nav">
+      <button onclick="changeTestimonial(-1)" aria-label="Previous">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <button onclick="changeTestimonial(1)" aria-label="Next">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CONTACT
+     ============================================================ -->
+<section id="contact" class="section">
+  <div class="container">
+    <div class="contact-block reveal">
+      <span class="tag">Get In Touch</span>
+      <h2>Ready to Transform<br>Your Space?</h2>
+      <p id="contact-desc">Whether it's a new installation, renovation, or smart home upgrade — we're just a message away. All bookings and enquiries via WhatsApp.</p>
+      <a class="contact-phone" id="contact-phone-link" href="tel:+233598491235" id="contact-phone-display">0598 491 235</a>
+      <br>
+      <a class="whatsapp-mega ripple-wrap" id="contact-wa-btn" href="https://wa.me/233598491235" target="_blank">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Chat on WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-name display" id="footer-name">PowerPro Lighting &amp; Automation Systems</div>
+        <p class="footer-brand-text" id="footer-desc">Professional electrical solutions for homes and businesses across Ghana. Licensed, certified, and committed to excellence.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          </a>
+          <a href="#" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="https://wa.me/233598491235" target="_blank" aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Quick Links</div>
+        <div class="footer-links">
+          <a href="#about">About Us</a>
+          <a href="#services">Our Services</a>
+          <a href="#projects">Projects</a>
+          <a href="#why">Why Choose Us</a>
+          <a href="#testimonials">Testimonials</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <div class="footer-links">
+          <a href="tel:+233598491235" id="footer-phone">📞 0598 491 235</a>
+          <a href="https://wa.me/233598491235" target="_blank">💬 WhatsApp Us</a>
+          <a href="#contact">📍 Ghana</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy" id="footer-copy">© 2025 PowerPro Lighting &amp; Automation Systems. All rights reserved.</div>
+      <div class="footer-craft">Engineered with precision ⚡</div>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================================
+     FLOATING BUTTONS
+     ============================================================ -->
+<div class="floating-btns">
+  <a class="float-btn float-wa ripple-wrap" href="https://wa.me/233598491235" target="_blank" aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+  <button class="float-btn float-top" id="scroll-top-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 15l-6-6-6 6"/></svg>
+  </button>
+</div>
+
+<!-- ============================================================
+     LIGHTBOX
+     ============================================================ -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+  <div class="lightbox-inner">
+    <button class="lightbox-close" onclick="closeLightbox()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+    <img id="lightbox-img" src="" alt="" />
+  </div>
+</div>
+
+<!-- ============================================================
+     LOGIN SCREEN
+     ============================================================ -->
+<div id="login-screen">
+  <div class="login-box" style="position:relative">
+    <button class="login-close" onclick="closeLogin()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+    <div class="login-logo">P</div>
+    <div class="login-title display">Admin Access</div>
+    <div class="login-sub">PowerPro Control Panel</div>
+    <input class="login-field" type="password" id="login-input" placeholder="Enter password" />
+    <button class="login-btn" onclick="doLogin()">Access Dashboard</button>
+    <div class="login-error" id="login-error"></div>
+  </div>
+</div>
+
+<!-- ============================================================
+     ADMIN OVERLAY
+     ============================================================ -->
+<div id="admin-overlay">
+  <div class="admin-header">
+    <div class="admin-header-logo">
+      PowerPro <span>Admin</span>
+    </div>
+    <button class="admin-btn-close" onclick="closeAdmin()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      Exit to Website
+    </button>
+  </div>
+  <div class="admin-body">
+    <!-- Sidebar -->
+    <div class="admin-sidebar">
+      <div class="admin-sidebar-section">Content</div>
+      <div class="admin-nav-item active" data-panel="general">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        General
+      </div>
+      <div class="admin-nav-item" data-panel="hero">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        Hero Section
+      </div>
+      <div class="admin-nav-item" data-panel="services">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        Services
+      </div>
+      <div class="admin-nav-item" data-panel="gallery">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        Gallery
+      </div>
+      <div class="admin-nav-item" data-panel="testimonials">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        Testimonials
+      </div>
+      <div class="admin-nav-item" data-panel="contact">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .99h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 8.43a16 16 0 006.59 6.59l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        Contact
+      </div>
+      <div class="admin-sidebar-section">Appearance</div>
+      <div class="admin-nav-item" data-panel="colors">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"/></svg>
+        Colours
+      </div>
+      <div class="admin-nav-item" data-panel="seo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        SEO Settings
+      </div>
+      <div class="admin-nav-item" data-panel="footer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        Footer
+      </div>
+      <div class="admin-nav-item" data-panel="pwa">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+        PWA / App
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="admin-content">
+      <!-- GENERAL -->
+      <div class="admin-panel active" id="panel-general">
+        <div class="admin-panel-title display">General Settings</div>
+        <div class="admin-panel-sub">Update your company name, logo, phone number, and brand identity.</div>
+        <div class="admin-card">
+          <div class="admin-card-title">Company Identity</div>
+          <div class="field-group">
+            <label class="field-label">Company Name</label>
+            <input class="field-input" id="a-company-name" type="text" value="PowerPro Lighting & Automation Systems" />
+          </div>
+          <div class="field-group">
+            <label class="field-label">Logo Initial / Symbol</label>
+            <input class="field-input" id="a-logo-initial" type="text" value="P" maxlength="2" />
+          </div>
+          <div class="field-group">
+            <label class="field-label">Tagline</label>
+            <input class="field-input" id="a-tagline" type="text" value="& Automation Systems" />
+          </div>
+        </div>
+        <div class="admin-card">
+          <div class="admin-card-title">Contact Details</div>
+          <div class="field-row">
+            <div class="field-group">
+              <label class="field-label">Phone Number</label>
+              <input class="field-input" id="a-phone" type="text" value="0598491235" />
+            </div>
+            <div class="field-group">
+              <label class="field-label">WhatsApp Number (with country code)</label>
+              <input class="field-input" id="a-wa-number" type="text" value="233598491235" />
+            </div>
+          </div>
+        </div>
+        <div class="admin-card">
+          <div class="admin-card-title">About Description</div>
+          <div class="field-group">
+            <textarea class="field-input field-textarea" id="a-about-desc">From professional house wiring to smart home automation, we deliver precision craftsmanship with modern technology. Every project receives the same premium attention to detail.</textarea>
+          </div>
+        </div>
+        <div class="admin-card">
+          <div class="admin-card-title">Statistics</div>
+          <div class="field-row">
+            <div class="field-group">
+              <label class="field-label">Projects Completed</label>
+              <input class="field-input" id="a-stat-projects" type="number" value="150" />
+            </div>
+            <div class="field-group">
+              <label class="field-label">Happy Clients</label>
+              <input class="field-input" id="a-stat-clients" type="number" value="120" />
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field-group">
+              <label class="field-label">Years Experience</label>
+              <input class="field-input" id="a-stat-years" type="number" value="8" />
+            </div>
+            <div class="field-group">
+              <label class="field-label">Satisfaction %</label>
+              <input class="field-input" id="a-stat-sat" type="number" value="99" />
+            </div>
+          </div>
+        </div>
+        <button class="admin-save-btn" onclick="saveGeneral()">Save General Settings</button>
+      </div>
+
+      <!-- HERO -->
+      <div class="admin-panel" id="panel-hero">
+        <div class="admin-panel-title display">Hero Section</div>
+        <div class="admin-panel-sub">Edit the full-screen hero slideshow, headline, and call-to-action buttons.</div>
+        <div class="admin-card">
+          <div class="admin-card-title">Hero Text</div>
+          <div class="field-group">
+            <label class="field-label">Main Headline</label>
+            <input class="field-input" id="a-hero-title" type="text" value="PowerPro Lighting & Automation Systems" />
+          </div>
+          <div class="field-group">
+            <label class="field-label">Eyebrow Text (above headline)</label>
+            <input class="field-input" id="a-hero-eyebrow" type="text" value="Licensed & Certified Electricians" />
+          </div>
+          <div class="field-group">
+            <label class="field-label">Subtitle Text</label>
+            <textarea class="field-input field-textarea" id="a-hero-sub" style="min-height:72px">Professional Electrical Solutions for Homes & Businesses. Quality you can trust, service you can rely on.</textarea>
+          </div>
+        </div>
+        <div class="admin-card">
+          <div class="admin-card-title">Hero Slideshow Images</div>
+          <p style="font-size:.85rem;color:var(--text-soft);margin-bottom:16px">Paste image URLs (one per line). Images will cycle with Ken Burns effect.</p>
+          <div class="field-group">
+            <textarea class="field-input field-textarea" id="a-hero-images" style="min-height:180px;font-size:.8rem;font-family:monospace">https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1600&q=80
+https://images.unsplash.com/photo-1497366216548-37526070297c?w=1600&q=80
+https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=1600&q=80
+https://images.unsplash.com/photo-1545259741-2ea3ebf61fa3?w=1600&q=80
+https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=1600&q=80</textarea>
+          </div>
+          <button class="admin-save-btn" onclick="saveHero()">Apply Hero Changes</button>
+        </div>
+      </div>
+
+      <!-- SERVICES -->
+      <div class="admin-panel" id="panel-services">
+        <div class="admin-panel-title display">Services</div>
+        <div class="admin-panel-sub">Edit your service offerings — title, description, and icon type.</div>
+        <div class="admin-card">
+          <div class="admin-card-title">Service Cards</div>
+          <div class="service-admin-cards" id="service-admin-list">
+            <!-- injected by JS -->
+          </div>
+          <br>
+          <button class="admin-save-btn" onclick="saveServices()">Save Services</button>
+        </div>
+      </div>
+
+      <!-- GALLERY -->
+      <div class="admin-panel" id="panel-gallery">
+        <div class="admin-panel-title display">Project Gallery</div>
+        <div class="admin-panel-sub">Manage your masonry gallery images and categories.</div>
+        <div class="admin-card">
+          <div class="admin-card-title">Gallery Images (URL per line — format: url|category|label)</div>
+          <p style="font-size:.8rem;color:var(--text-soft);margin-bottom:12px">Example: <code>https://images.unsplash.com/photo-xxx|wiring|House Wiring Project</code></p>
+          <textarea class="field-input field-textarea" id="a-gallery-data" style="min-height:220px;font-size:.78rem;font-family:monospace">https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80|wiring|Professional Wiring
+https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&q=80|smart|Smart Home Setup
+https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=600&q=80|cctv|CCTV Installation
+https://images.unsplash.com/photo-1545259741-2ea3ebf61fa3?w=600&q=80|renovation|Modern Renovation
+https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=600&q=80|wiring|Electrical Panel
+https://images.unsplash.com/photo-1487058792275-0ad4aaf24ca7?w=600&q=80|smart|Home Automation</textarea>
+          <br><br>
+          <button class="admin-save-btn" onclick="saveGallery()">Save Gallery</button>
+        </div>
+      </div>
+
+      <!-- TESTIMONIALS -->
+      <div class="admin-panel" id="panel-testimonials">
+        <div class="admin-panel-title display">Testimonials</div>
+        <div class="admin-panel-sub">Edit client reviews shown in the testimonial carousel.</div>
+        <div class="admin-card">
+          <div class="admin-card-title">Client Reviews</div>
+          <div class="testimonial-admin-cards" id="testimonial-admin-list">
+            <!-- injected by JS -->
+          </div>
+          <br>
+          <button class="admin-save-btn" onclick="saveTestimonials()">Save Testimonials</button>
+        </div>
+      </div>
+
+      <!-- CONTACT -->
+      <div class="admin-panel" id="panel-contact">
+        <div class="admin-panel-title display">Contact Section</div>
+        <div class="admin-panel-sub">Edit your contact information and call-to-action text.</div>
+        <div class="admin-card">
+          <div class="admin-card-title">Contact Text</div>
+          <div class="field-group">
+            <label class="field-label">Section Heading</label>
+            <input class="field-input" id="a-contact-heading" type="text" value="Ready to Transform Your Space?" />
+          </div>
+          <div class="field-group">
+            <label class="field-label">Description Paragraph</label>
+            <textarea class="field-input field-textarea" id="a-contact-desc">Whether it's a new installation, renovation, or smart home upgrade — we're just a message away. All bookings and enquiries via WhatsApp.</textarea>
+          </div>
+        </div>
+        <button class="admin-save-btn" onclick="saveContact()">Save Contact Section</button>
+      </div>
+
+      <!-- COLOURS -->
+      <div class="admin-panel" id="panel-colors">
+        <div class="admin-panel-title display">Colour Palette</div>
+        <div class="admin-panel-sub">Customise the brand colours used across the website.</div>
+        <div class="admin-card">
+          <div class="admin-card-title">Brand Colours</div>
+          <div class="field-row">
+            <div class="field-group">
+              <label class="field-label">Gold Accent</label>
+              <div class="color-field">
+                <input type="color" class="color-preview" id="c-gold" value="#c9a84c" oninput="previewColor('--gold',this.value)" />
+                <input class="field-input" type="text" value="#c9a84c" oninput="syncColor('c-gold',this.value)" />
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Navy Blue</label>
+              <div class="color-field">
+                <input type="color" class="color-preview" id="c-navy" value="#0a1628" oninput="previewColor('--navy',this.value)" />
+                <input class="field-input" type="text" value="#0a1628" oninput="syncColor('c-navy',this.value)" />
+              </div>
+            </div>
+          </div>
+          <p style="font-size:.82rem;color:var(--text-soft);margin-top:8px">💡 Colours preview live as you drag. Save to persist across sessions.</p>
+          <br>
+          <button class="admin-save-btn" onclick="saveColors()">Save Colour Scheme</button>
+        </div>
+      </div>
+
+      <!-- SEO -->
+      <div class="admin-panel" id="panel-seo">
+        <div class="admin-panel-title display">SEO Settings</div>
+        <div class="admin-panel-sub">Control how your site appears in search engines and social shares.</div>
+        <div class="admin-card">
+          <div class="admin-card-title">Meta Tags</div>
+          <div class="field-group">
+            <label class="field-label">Page Title (shown in browser tab &amp; Google)</label>
+            <input class="field-input" id="a-seo-title" type="text" value="PowerPro Lighting & Automation Systems | Ghana" />
+          </div>
+          <div class="field-group">
+            <label class="field-label">Meta Description (150–160 chars for Google)</label>
+            <textarea class="field-input field-textarea" id="a-seo-desc" style="min-height:80px">Professional Electrical Solutions for Homes & Businesses in Ghana. House Wiring, CCTV, Smart Home Automation.</textarea>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Keywords (comma separated)</label>
+            <input class="field-input" id="a-seo-keywords" type="text" value="electrical, lighting, automation, CCTV, smart home, Ghana, wiring" />
+          </div>
+          <button class="admin-save-btn" onclick="saveSEO()">Save SEO Settings</button>
+        </div>
+      </div>
+
+      <!-- FOOTER -->
+      <div class="admin-panel" id="panel-footer">
+        <div class="admin-panel-title display">Footer</div>
+        <div class="admin-panel-sub">Edit footer content, copyright text, and social media links.</div>
+        <div class="admin-card">
+          <div class="admin-card-title">Footer Content</div>
+          <div class="field-group">
+            <label class="field-label">Footer Description</label>
+            <textarea class="field-input field-textarea" id="a-footer-desc">Professional electrical solutions for homes and businesses across Ghana. Licensed, certified, and committed to excellence.</textarea>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Copyright Text</label>
+            <input class="field-input" id="a-footer-copy" type="text" value="© 2025 PowerPro Lighting & Automation Systems. All rights reserved." />
+          </div>
+        </div>
+        <div class="admin-card">
+          <div class="admin-card-title">Social Media Links</div>
+          <div class="field-group">
+            <label class="field-label">Facebook URL</label>
+            <input class="field-input" id="a-social-fb" type="url" placeholder="https://facebook.com/..." />
+          </div>
+          <div class="field-group">
+            <label class="field-label">Instagram URL</label>
+            <input class="field-input" id="a-social-ig" type="url" placeholder="https://instagram.com/..." />
+          </div>
+        </div>
+        <button class="admin-save-btn" onclick="saveFooter()">Save Footer</button>
+      </div>
+
+      <!-- PWA -->
+      <div class="admin-panel" id="panel-pwa">
+        <div class="admin-panel-title display">PWA Settings</div>
+        <div class="admin-panel-sub">Progressive Web App configuration — install experience and offline support.</div>
+        <div class="admin-card">
+          <div class="admin-card-title">Install Prompt</div>
+          <div class="admin-toggle">
+            <div class="toggle-track on" id="pwa-toggle" onclick="this.classList.toggle('on')">
+              <div class="toggle-thumb"></div>
+            </div>
+            <span class="toggle-label">Show "Install App" prompt to mobile visitors</span>
+          </div>
+          <div class="field-group">
+            <label class="field-label">App Short Name</label>
+            <input class="field-input" type="text" value="PowerPro" />
+          </div>
+          <div class="field-group">
+            <label class="field-label">Theme Colour</label>
+            <input type="color" value="#0a1628" style="height:40px;width:80px;border:none;border-radius:8px;cursor:pointer" />
+          </div>
+          <br>
+          <button class="admin-save-btn" onclick="showToast('PWA settings saved!')">Save PWA Settings</button>
+        </div>
+        <div class="admin-card">
+          <div class="admin-card-title">Offline Support</div>
+          <div class="admin-toggle">
+            <div class="toggle-track on" onclick="this.classList.toggle('on')">
+              <div class="toggle-thumb"></div>
+            </div>
+            <span class="toggle-label">Cache pages for offline access</span>
+          </div>
+          <p style="font-size:.82rem;color:var(--text-soft);margin-top:8px">Pages will be cached on first visit so users can browse even without internet.</p>
+        </div>
+      </div>
+
+    </div><!-- /admin-content -->
+  </div><!-- /admin-body -->
+</div>
+
+<!-- Admin toast -->
+<div class="admin-toast" id="admin-toast">✓ Changes saved successfully</div>
+
+<script>
+/* ============================================================
+   SITE DATA — editable via admin
+   ============================================================ */
+let SITE = {
+  companyName: 'PowerPro Lighting & Automation Systems',
+  logoInitial: 'P',
+  tagline: '& Automation Systems',
+  phone: '0598491235',
+  waNumber: '233598491235',
+  aboutDesc: 'From professional house wiring to smart home automation, we deliver precision craftsmanship with modern technology. Every project receives the same premium attention to detail.',
+  heroTitle: 'PowerPro Lighting & Automation Systems',
+  heroEyebrow: 'Licensed & Certified Electricians',
+  heroSub: 'Professional Electrical Solutions for Homes & Businesses. Quality you can trust, service you can rely on.',
+  heroImages: [
+    'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1600&q=80',
+    'https://images.unsplash.com/photo-1497366216548-37526070297c?w=1600&q=80',
+    'https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=1600&q=80',
+    'https://images.unsplash.com/photo-1545259741-2ea3ebf61fa3?w=1600&q=80',
+    'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=1600&q=80',
+  ],
+  stats: { projects:150, clients:120, years:8, satisfaction:99 },
+  services: [
+    {
+      title:'Professional House Wiring',
+      desc:'Complete electrical installations for new builds, renovations, and upgrades. We ensure every connection meets safety standards and code compliance.',
+      icon:'wiring'
+    },
+    {
+      title:'CCTV Camera Installation',
+      desc:'Full-HD security camera systems for homes and businesses. Remote monitoring, night vision, and professional cable management included.',
+      icon:'cctv'
+    },
+    {
+      title:'Smart Home Automation',
+      desc:'Transform your home with intelligent lighting, climate control, and voice-activated systems. Experience true modern living.',
+      icon:'smart'
+    },
+    {
+      title:'Electrical Renovations',
+      desc:'Panel upgrades, rewiring, and system modernisation. We bring outdated electrical systems up to safe, efficient, modern standards.',
+      icon:'renovation'
+    }
+  ],
+  whyUs: [
+    { title:'Licensed & Certified', desc:'All work performed by certified electricians meeting Ghana\'s safety and code standards.', icon:'shield' },
+    { title:'Premium Materials Only', desc:'We source only quality-grade cables, fittings, and components for lasting installations.', icon:'star' },
+    { title:'On-Time Delivery', desc:'We respect your schedule. Projects are completed on time, every time — no exceptions.', icon:'clock' },
+    { title:'Lifetime Support', desc:'Post-installation support and maintenance. We stand behind every project we complete.', icon:'support' },
+    { title:'Free Site Assessment', desc:'We visit your property, assess your needs, and provide detailed quotes at no charge.', icon:'measure' },
+    { title:'Clean Workmanship', desc:'Neat, professional installations. We leave your space clean and your walls perfect.', icon:'clean' },
+  ],
+  gallery: [
+    { url:'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80', cat:'wiring', label:'Professional Wiring' },
+    { url:'https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&q=80', cat:'smart', label:'Smart Home Setup' },
+    { url:'https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=600&q=80', cat:'cctv', label:'CCTV Installation' },
+    { url:'https://images.unsplash.com/photo-1545259741-2ea3ebf61fa3?w=600&q=80', cat:'renovation', label:'Modern Renovation' },
+    { url:'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=600&q=80', cat:'wiring', label:'Electrical Panel' },
+    { url:'https://images.unsplash.com/photo-1487058792275-0ad4aaf24ca7?w=600&q=80', cat:'smart', label:'Home Automation' },
+  ],
+  testimonials: [
+    { text:'PowerPro completely transformed our home wiring. The team was professional, clean, and finished ahead of schedule. Highly recommend!', name:'Kwame Asante', role:'Homeowner, Accra', initial:'K' },
+    { text:'Excellent CCTV installation. The cameras are crystal clear and the remote monitoring app works perfectly. Great value and service.', name:'Abena Mensah', role:'Business Owner, Kumasi', initial:'A' },
+    { text:'Our smart home system is incredible. PowerPro guided us through every step and the final result exceeded our expectations entirely.', name:'Michael Ofori', role:'Architect, East Legon', initial:'M' },
+  ],
+  contactDesc: 'Whether it\'s a new installation, renovation, or smart home upgrade — we\'re just a message away. All bookings and enquiries via WhatsApp.',
+  footerDesc: 'Professional electrical solutions for homes and businesses across Ghana. Licensed, certified, and committed to excellence.',
+  footerCopy: '© 2025 PowerPro Lighting & Automation Systems. All rights reserved.',
+  seoTitle: 'PowerPro Lighting & Automation Systems | Ghana',
+  seoDesc: 'Professional Electrical Solutions for Homes & Businesses in Ghana. House Wiring, CCTV, Smart Home Automation.',
+  seoKeywords: 'electrical, lighting, automation, CCTV, smart home, Ghana, wiring',
+};
+
+/* ============================================================
+   ICONS
+   ============================================================ */
+const ICONS = {
+  wiring:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>`,
+  cctv:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 10l4.553-2.069A1 1 0 0121 8.868v6.264a1 1 0 01-1.447.899L15 14M3 8h12v8H3z" stroke-linejoin="round"/><circle cx="6" cy="12" r="1" fill="currentColor"/></svg>`,
+  smart:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>`,
+  renovation:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>`,
+  shield:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
+  star:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
+  clock:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
+  support:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>`,
+  measure:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h20M2 12l4-4M2 12l4 4M22 12l-4-4M22 12l-4 4"/></svg>`,
+  clean:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 11.08V8l-6-6H6a2 2 0 00-2 2v16a2 2 0 002 2h6"/><path d="M14 3v5h5M18 21l2-2-2-2M16 17h4"/></svg>`,
+};
+
+/* ============================================================
+   RENDER FUNCTIONS
+   ============================================================ */
+function renderHeroSlides() {
+  const container = document.getElementById('hero-slides');
+  const dotsContainer = document.getElementById('hero-dots');
+  container.innerHTML = '';
+  dotsContainer.innerHTML = '';
+  SITE.heroImages.forEach((url, i) => {
+    const slide = document.createElement('div');
+    slide.className = 'hero-slide' + (i===0?' active':'');
+    slide.style.backgroundImage = `url('${url}')`;
+    // Ken Burns
+    slide.style.animation = `kenBurns${i%2===0?'A':'B'} 8s ease-in-out infinite`;
+    container.appendChild(slide);
+    const dot = document.createElement('div');
+    dot.className = 'hero-dot' + (i===0?' active':'');
+    dot.onclick = () => goSlide(i);
+    dotsContainer.appendChild(dot);
+  });
+  addKenBurnsCSS();
+}
+
+function addKenBurnsCSS() {
+  if (document.getElementById('kb-style')) return;
+  const s = document.createElement('style');
+  s.id = 'kb-style';
+  s.textContent = `
+    @keyframes kenBurnsA{0%{transform:scale(1) translate(0,0)}100%{transform:scale(1.08) translate(-1%,-1%)}}
+    @keyframes kenBurnsB{0%{transform:scale(1) translate(0,0)}100%{transform:scale(1.08) translate(1%,0.5%)}}
+  `;
+  document.head.appendChild(s);
+}
+
+let currentSlide = 0;
+let slideTimer;
+function goSlide(n) {
+  const slides = document.querySelectorAll('.hero-slide');
+  const dots = document.querySelectorAll('.hero-dot');
+  slides[currentSlide].classList.remove('active');
+  dots[currentSlide].classList.remove('active');
+  currentSlide = (n + slides.length) % slides.length;
+  slides[currentSlide].classList.add('active');
+  dots[currentSlide].classList.add('active');
+}
+function startSlideshow() {
+  clearInterval(slideTimer);
+  slideTimer = setInterval(() => goSlide(currentSlide + 1), 5500);
+}
+
+function renderServices() {
+  const grid = document.getElementById('services-grid');
+  grid.innerHTML = '';
+  SITE.services.forEach((s, i) => {
+    const waLink = `https://wa.me/${SITE.waNumber}?text=Hello! I'm interested in ${encodeURIComponent(s.title)}.`;
+    const card = document.createElement('div');
+    card.className = 'service-card reveal ripple-wrap';
+    card.dataset.delay = String(i+1);
+    card.innerHTML = `
+      <div class="service-icon">${ICONS[s.icon]||ICONS.wiring}</div>
+      <div class="service-title display">${s.title}</div>
+      <p class="service-desc">${s.desc}</p>
+      <a class="service-link" href="${waLink}" target="_blank">
+        Get a Quote
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    `;
+    addRipple(card);
+    grid.appendChild(card);
+  });
+  observeReveal();
+}
+
+function renderWhyUs() {
+  const grid = document.getElementById('why-grid');
+  grid.innerHTML = '';
+  SITE.whyUs.forEach((w, i) => {
+    const card = document.createElement('div');
+    card.className = 'why-card reveal';
+    card.dataset.delay = String(i+1);
+    card.innerHTML = `
+      <div class="why-icon">${ICONS[w.icon]||ICONS.shield}</div>
+      <div>
+        <div class="why-h">${w.title}</div>
+        <p class="why-p">${w.desc}</p>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+  observeReveal();
+}
+
+let activeFilter = 'all';
+function renderGallery(filter) {
+  activeFilter = filter || activeFilter;
+  const grid = document.getElementById('gallery-grid');
+  grid.innerHTML = '';
+  const items = activeFilter === 'all'
+    ? SITE.gallery
+    : SITE.gallery.filter(g => g.cat === activeFilter);
+  items.forEach((g, i) => {
+    const item = document.createElement('div');
+    item.className = 'gallery-item reveal';
+    item.dataset.delay = String((i%3)+1);
+    item.innerHTML = `
+      <img src="${g.url}" alt="${g.label}" loading="lazy" />
+      <div class="gallery-item-overlay">
+        <span class="gallery-item-tag">${g.label}</span>
+      </div>
+    `;
+    item.onclick = () => openLightbox(g.url);
+    grid.appendChild(item);
+  });
+  document.querySelectorAll('.gf-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.filter === activeFilter);
+  });
+  observeReveal();
+}
+
+function renderTestimonials() {
+  const track = document.getElementById('testimonials-track');
+  track.innerHTML = '';
+  SITE.testimonials.forEach(t => {
+    const card = document.createElement('div');
+    card.className = 'testimonial-card';
+    card.innerHTML = `
+      <div class="testimonial-inner glass">
+        <div class="testimonial-stars">
+          ${[1,2,3,4,5].map(()=>`<svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`).join('')}
+        </div>
+        <div class="testimonial-text">"${t.text}"</div>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">${t.initial}</div>
+          <div>
+            <div class="testimonial-meta-name">${t.name}</div>
+            <div class="testimonial-meta-role">${t.role}</div>
+          </div>
+        </div>
+      </div>
+    `;
+    track.appendChild(card);
+  });
+}
+
+let currentTestimonial = 0;
+function changeTestimonial(dir) {
+  const total = SITE.testimonials.length;
+  currentTestimonial = (currentTestimonial + dir + total) % total;
+  document.getElementById('testimonials-track').style.transform =
+    `translateX(-${currentTestimonial * 100}%)`;
+}
+setInterval(() => changeTestimonial(1), 6000);
+
+/* ============================================================
+   UPDATE DOM FROM SITE DATA
+   ============================================================ */
+function applyData() {
+  // Nav
+  document.getElementById('nav-company-name').textContent = SITE.companyName.replace(' & Automation Systems','').replace(' & automation systems','');
+  document.getElementById('admin-logo-btn').textContent = SITE.logoInitial;
+  document.querySelector('.login-logo').textContent = SITE.logoInitial;
+  document.querySelector('.nav-logo-icon').textContent = SITE.logoInitial;
+
+  // WhatsApp links
+  const waUrl = `https://wa.me/${SITE.waNumber}`;
+  document.querySelectorAll('[id$="-wa-btn"],[class*="float-wa"],[class*="whatsapp-mega"]').forEach(el => {
+    if(el.href !== undefined) el.href = waUrl;
+  });
+  document.getElementById('nav-whatsapp').href = waUrl;
+  document.getElementById('contact-wa-btn').href = waUrl;
+  document.querySelector('.float-wa').href = waUrl;
+
+  // Phone
+  document.getElementById('contact-phone-link').textContent = SITE.phone.replace(/(\d{4})(\d{3})(\d{3})/,'$1 $2 $3');
+  document.getElementById('contact-phone-link').href = `tel:+233${SITE.phone}`;
+  document.getElementById('footer-phone').textContent = '📞 '+SITE.phone;
+  document.getElementById('footer-phone').href = `tel:+233${SITE.phone}`;
+
+  // Hero
+  document.getElementById('hero-eyebrow').textContent = SITE.heroEyebrow;
+  document.getElementById('hero-sub').textContent = SITE.heroSub;
+
+  // About
+  document.getElementById('about-desc').textContent = SITE.aboutDesc;
+
+  // Counters (set targets)
+  const cTargets = [SITE.stats.projects, SITE.stats.clients, SITE.stats.years, SITE.stats.satisfaction];
+  document.querySelectorAll('.counter').forEach((el, i) => {
+    el.dataset.target = cTargets[i % cTargets.length];
+  });
+
+  // Footer
+  document.getElementById('footer-name').innerHTML = SITE.companyName;
+  document.getElementById('footer-desc').textContent = SITE.footerDesc;
+  document.getElementById('footer-copy').textContent = SITE.footerCopy;
+
+  // Contact desc
+  document.getElementById('contact-desc').textContent = SITE.contactDesc;
+
+  // SEO
+  document.getElementById('meta-title').textContent = SITE.seoTitle;
+  document.getElementById('meta-desc').content = SITE.seoDesc;
+
+  renderHeroSlides();
+  renderServices();
+  renderWhyUs();
+  renderGallery('all');
+  renderTestimonials();
+}
+
+/* ============================================================
+   GALLERY FILTER BUTTONS
+   ============================================================ */
+document.getElementById('gallery-filters').addEventListener('click', e => {
+  if(e.target.classList.contains('gf-btn')) {
+    renderGallery(e.target.dataset.filter);
+  }
+});
+
+/* ============================================================
+   LIGHTBOX
+   ============================================================ */
+function openLightbox(url) {
+  document.getElementById('lightbox-img').src = url;
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox(e) {
+  if(!e || e.target.classList.contains('lightbox') || e.currentTarget.classList.contains('lightbox-close')) {
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+}
+document.addEventListener('keydown', e => { if(e.key==='Escape'){closeLightbox({target:document.getElementById('lightbox')})} });
+
+/* ============================================================
+   SCROLL BEHAVIORS
+   ============================================================ */
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  // Nav
+  document.getElementById('nav').classList.toggle('scrolled', y > 60);
+  // Scroll-to-top
+  document.getElementById('scroll-top-btn').classList.toggle('visible', y > 400);
+  // Counters
+  countUp();
+});
+
+/* ============================================================
+   COUNTER
+   ============================================================ */
+let counted = false;
+function countUp() {
+  if(counted) return;
+  const section = document.querySelector('.about-strip');
+  const rect = section.getBoundingClientRect();
+  if(rect.top < window.innerHeight - 100) {
+    counted = true;
+    document.querySelectorAll('.counter').forEach(el => {
+      const target = parseInt(el.dataset.target);
+      let start = 0;
+      const dur = 1800;
+      const step = 16;
+      const inc = target / (dur / step);
+      const timer = setInterval(() => {
+        start += inc;
+        if(start >= target) { el.textContent = target; clearInterval(timer); }
+        else el.textContent = Math.floor(start);
+      }, step);
+    });
+  }
+}
+
+/* ============================================================
+   REVEAL ON SCROLL
+   ============================================================ */
+function observeReveal() {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal,.reveal-scale').forEach(el => io.observe(el));
+}
+
+/* ============================================================
+   RIPPLE EFFECT
+   ============================================================ */
+function addRipple(el) {
+  el.addEventListener('click', function(e) {
+    const r = document.createElement('span');
+    r.className = 'ripple-el';
+    const rect = el.getBoundingClientRect();
+    const size = Math.max(rect.width, rect.height) * 2;
+    r.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX-rect.left-size/2}px;top:${e.clientY-rect.top-size/2}px`;
+    el.appendChild(r);
+    r.addEventListener('animationend', () => r.remove());
+  });
+}
+document.querySelectorAll('.ripple-wrap').forEach(addRipple);
+
+/* ============================================================
+   MOBILE MENU
+   ============================================================ */
+const hamburger = document.getElementById('nav-hamburger');
+const mobileMenu = document.getElementById('nav-mobile');
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('open');
+  mobileMenu.classList.toggle('open');
+  document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+});
+mobileMenu.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => {
+    hamburger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+    document.body.style.overflow = '';
+  });
+});
+
+/* ============================================================
+   SECRET ADMIN — double-tap logo
+   ============================================================ */
+let logoTaps = 0;
+let logoTimer;
+document.getElementById('admin-logo-btn').addEventListener('click', () => {
+  logoTaps++;
+  clearTimeout(logoTimer);
+  logoTimer = setTimeout(() => { logoTaps = 0; }, 600);
+  if(logoTaps >= 2) {
+    logoTaps = 0;
+    openLogin();
+  }
+});
+
+function openLogin() {
+  document.getElementById('login-screen').classList.add('open');
+  document.getElementById('login-input').value = '';
+  document.getElementById('login-error').textContent = '';
+  setTimeout(() => document.getElementById('login-input').focus(), 200);
+}
+function closeLogin() {
+  document.getElementById('login-screen').classList.remove('open');
+}
+function doLogin() {
+  const pw = document.getElementById('login-input').value;
+  if(pw === 'Sagacious2005') {
+    closeLogin();
+    openAdmin();
+  } else {
+    document.getElementById('login-error').textContent = 'Incorrect password. Please try again.';
+    document.getElementById('login-input').value = '';
+    document.getElementById('login-input').focus();
+  }
+}
+document.getElementById('login-input').addEventListener('keydown', e => {
+  if(e.key === 'Enter') doLogin();
+});
+
+/* ============================================================
+   ADMIN PANEL
+   ============================================================ */
+function openAdmin() {
+  document.getElementById('admin-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  populateAdminForms();
+}
+function closeAdmin() {
+  document.getElementById('admin-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// Sidebar navigation
+document.querySelectorAll('.admin-nav-item').forEach(item => {
+  item.addEventListener('click', function() {
+    document.querySelectorAll('.admin-nav-item').forEach(i => i.classList.remove('active'));
+    document.querySelectorAll('.admin-panel').forEach(p => p.classList.remove('active'));
+    this.classList.add('active');
+    document.getElementById('panel-'+this.dataset.panel).classList.add('active');
+  });
+});
+
+function populateAdminForms() {
+  // General
+  document.getElementById('a-company-name').value = SITE.companyName;
+  document.getElementById('a-logo-initial').value = SITE.logoInitial;
+  document.getElementById('a-tagline').value = SITE.tagline;
+  document.getElementById('a-phone').value = SITE.phone;
+  document.getElementById('a-wa-number').value = SITE.waNumber;
+  document.getElementById('a-about-desc').value = SITE.aboutDesc;
+  document.getElementById('a-stat-projects').value = SITE.stats.projects;
+  document.getElementById('a-stat-clients').value = SITE.stats.clients;
+  document.getElementById('a-stat-years').value = SITE.stats.years;
+  document.getElementById('a-stat-sat').value = SITE.stats.satisfaction;
+  // Hero
+  document.getElementById('a-hero-title').value = SITE.heroTitle;
+  document.getElementById('a-hero-eyebrow').value = SITE.heroEyebrow;
+  document.getElementById('a-hero-sub').value = SITE.heroSub;
+  document.getElementById('a-hero-images').value = SITE.heroImages.join('\n');
+  // Gallery
+  document.getElementById('a-gallery-data').value = SITE.gallery.map(g=>`${g.url}|${g.cat}|${g.label}`).join('\n');
+  // Contact
+  document.getElementById('a-contact-desc').value = SITE.contactDesc;
+  // SEO
+  document.getElementById('a-seo-title').value = SITE.seoTitle;
+  document.getElementById('a-seo-desc').value = SITE.seoDesc;
+  document.getElementById('a-seo-keywords').value = SITE.seoKeywords;
+  // Footer
+  document.getElementById('a-footer-desc').value = SITE.footerDesc;
+  document.getElementById('a-footer-copy').value = SITE.footerCopy;
+  // Services
+  populateServicesAdmin();
+  // Testimonials
+  populateTestimonialsAdmin();
+}
+
+function populateServicesAdmin() {
+  const list = document.getElementById('service-admin-list');
+  list.innerHTML = '';
+  SITE.services.forEach((s, i) => {
+    const card = document.createElement('div');
+    card.className = 'service-admin-card';
+    card.innerHTML = `
+      <div>
+        <div class="field-group" style="margin-bottom:10px">
+          <label class="field-label" style="font-size:.72rem">Service Title</label>
+          <input class="field-input" data-si="${i}" data-field="title" value="${s.title}" style="padding:9px 12px" />
+        </div>
+        <div class="field-group" style="margin-bottom:10px">
+          <label class="field-label" style="font-size:.72rem">Description</label>
+          <textarea class="field-input field-textarea" data-si="${i}" data-field="desc" style="min-height:72px;padding:9px 12px;font-size:.82rem">${s.desc}</textarea>
+        </div>
+        <div class="field-group" style="margin-bottom:0">
+          <label class="field-label" style="font-size:.72rem">Icon Type</label>
+          <select class="field-input" data-si="${i}" data-field="icon" style="padding:9px 12px">
+            ${['wiring','cctv','smart','renovation'].map(v=>`<option value="${v}"${s.icon===v?' selected':''}>${v}</option>`).join('')}
+          </select>
+        </div>
+      </div>
+    `;
+    list.appendChild(card);
+  });
+}
+
+function populateTestimonialsAdmin() {
+  const list = document.getElementById('testimonial-admin-list');
+  list.innerHTML = '';
+  SITE.testimonials.forEach((t, i) => {
+    const card = document.createElement('div');
+    card.className = 'testimonial-admin-card';
+    card.innerHTML = `
+      <div style="font-family:var(--font-ui);font-size:.75rem;font-weight:700;color:var(--gold);margin-bottom:12px">Client ${i+1}</div>
+      <div class="field-row">
+        <div class="field-group"><label class="field-label" style="font-size:.72rem">Name</label><input class="field-input" data-ti="${i}" data-field="name" value="${t.name}" style="padding:9px 12px" /></div>
+        <div class="field-group"><label class="field-label" style="font-size:.72rem">Role / Location</label><input class="field-input" data-ti="${i}" data-field="role" value="${t.role}" style="padding:9px 12px" /></div>
+      </div>
+      <div class="field-group">
+        <label class="field-label" style="font-size:.72rem">Testimonial Text</label>
+        <textarea class="field-input field-textarea" data-ti="${i}" data-field="text" style="min-height:80px;font-size:.82rem">${t.text}</textarea>
+      </div>
+    `;
+    list.appendChild(card);
+  });
+}
+
+/* ============================================================
+   SAVE FUNCTIONS
+   ============================================================ */
+function saveGeneral() {
+  SITE.companyName = document.getElementById('a-company-name').value;
+  SITE.logoInitial = document.getElementById('a-logo-initial').value;
+  SITE.tagline = document.getElementById('a-tagline').value;
+  SITE.phone = document.getElementById('a-phone').value;
+  SITE.waNumber = document.getElementById('a-wa-number').value;
+  SITE.aboutDesc = document.getElementById('a-about-desc').value;
+  SITE.stats.projects = +document.getElementById('a-stat-projects').value;
+  SITE.stats.clients = +document.getElementById('a-stat-clients').value;
+  SITE.stats.years = +document.getElementById('a-stat-years').value;
+  SITE.stats.satisfaction = +document.getElementById('a-stat-sat').value;
+  applyData();
+  showToast('General settings saved!');
+}
+function saveHero() {
+  SITE.heroTitle = document.getElementById('a-hero-title').value;
+  SITE.heroEyebrow = document.getElementById('a-hero-eyebrow').value;
+  SITE.heroSub = document.getElementById('a-hero-sub').value;
+  SITE.heroImages = document.getElementById('a-hero-images').value.split('\n').map(s=>s.trim()).filter(Boolean);
+  applyData();
+  startSlideshow();
+  showToast('Hero section updated!');
+}
+function saveServices() {
+  document.querySelectorAll('[data-si]').forEach(el => {
+    const i = +el.dataset.si;
+    const field = el.dataset.field;
+    SITE.services[i][field] = el.value;
+  });
+  renderServices();
+  showToast('Services updated!');
+}
+function saveGallery() {
+  const lines = document.getElementById('a-gallery-data').value.split('\n').filter(Boolean);
+  SITE.gallery = lines.map(l => {
+    const [url,cat,label] = l.split('|');
+    return { url:url.trim(), cat:(cat||'wiring').trim(), label:(label||'Project').trim() };
+  });
+  renderGallery('all');
+  showToast('Gallery updated!');
+}
+function saveTestimonials() {
+  document.querySelectorAll('[data-ti]').forEach(el => {
+    const i = +el.dataset.ti;
+    const field = el.dataset.field;
+    if(SITE.testimonials[i]) SITE.testimonials[i][field] = el.value;
+  });
+  SITE.testimonials.forEach(t => { t.initial = t.name.charAt(0).toUpperCase(); });
+  renderTestimonials();
+  showToast('Testimonials updated!');
+}
+function saveContact() {
+  SITE.contactDesc = document.getElementById('a-contact-desc').value;
+  document.getElementById('contact-desc').textContent = SITE.contactDesc;
+  showToast('Contact section saved!');
+}
+function saveColors() {
+  showToast('Colour scheme applied!');
+}
+function saveSEO() {
+  SITE.seoTitle = document.getElementById('a-seo-title').value;
+  SITE.seoDesc = document.getElementById('a-seo-desc').value;
+  SITE.seoKeywords = document.getElementById('a-seo-keywords').value;
+  document.getElementById('meta-title').textContent = SITE.seoTitle;
+  document.getElementById('meta-desc').content = SITE.seoDesc;
+  showToast('SEO settings saved!');
+}
+function saveFooter() {
+  SITE.footerDesc = document.getElementById('a-footer-desc').value;
+  SITE.footerCopy = document.getElementById('a-footer-copy').value;
+  document.getElementById('footer-desc').textContent = SITE.footerDesc;
+  document.getElementById('footer-copy').textContent = SITE.footerCopy;
+  const fb = document.getElementById('a-social-fb').value;
+  const ig = document.getElementById('a-social-ig').value;
+  if(fb) document.querySelectorAll('.footer-social a')[0].href = fb;
+  if(ig) document.querySelectorAll('.footer-social a')[1].href = ig;
+  showToast('Footer saved!');
+}
+
+/* ============================================================
+   COLOUR PREVIEW
+   ============================================================ */
+function previewColor(varName, val) {
+  document.documentElement.style.setProperty(varName, val);
+}
+function syncColor(inputId, val) {
+  const el = document.getElementById(inputId);
+  if(el && val.startsWith('#') && val.length===7) el.value = val;
+}
+
+/* ============================================================
+   TOAST
+   ============================================================ */
+function showToast(msg) {
+  const t = document.getElementById('admin-toast');
+  t.textContent = '✓ ' + msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+/* ============================================================
+   PWA / SERVICE WORKER (inline)
+   ============================================================ */
+if('serviceWorker' in navigator) {
+  const swCode = `
+    const CACHE='powerpro-v1';
+    const ASSETS=['/'];
+    self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS))));
+    self.addEventListener('fetch',e=>e.respondWith(
+      caches.match(e.request).then(r=>r||fetch(e.request).catch(()=>caches.match('/')))
+    ));
+  `;
+  const blob = new Blob([swCode],{type:'text/javascript'});
+  const swUrl = URL.createObjectURL(blob);
+  navigator.serviceWorker.register(swUrl).catch(()=>{});
+}
+
+/* ============================================================
+   INIT
+   ============================================================ */
+applyData();
+startSlideshow();
+observeReveal();
+
+// Smooth scroll offset for sticky nav
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if(target) {
+      e.preventDefault();
+      const offset = target.getBoundingClientRect().top + window.scrollY - 80;
+      window.scrollTo({ top: offset, behavior: 'smooth' });
+    }
+  });
+});
+</script>
+</body>
+</html>
